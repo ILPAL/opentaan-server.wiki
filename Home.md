@@ -1,6 +1,7 @@
 An open server for the TAAN online game client: a .NET game server that speaks
 the client's binary TCP protocol, and a Spring Boot back office for operators.
 
+- [Hosting](Hosting): running a server for other players, over a VPN or the internet.
 - [Architecture](Architecture): how the parts fit together.
 
 The code, how to run it, and the legal notice are in the
