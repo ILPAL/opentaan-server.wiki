@@ -1,5 +1,7 @@
 **[Home](Home)**
 
+- [Playing](Playing)
+- [Game Modes](Game-Modes)
 - [Hosting](Hosting)
 - [Architecture](Architecture)
 
