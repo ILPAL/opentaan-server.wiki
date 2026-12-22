@@ -166,6 +166,38 @@ services:
    The log should say `Hosting environment: Production`. Publishing again in
    step 4 replaces the server and keeps your settings file.
 
+## The shop, items and the client's data
+
+The shop, the items players use, and the items the server's own boxes give come from
+tables in the client's own data files, which the repository never holds: `data06.0m`
+is the item drop table, `data01.0m` the shop table and `data00.0m` the item table, in
+your client's `DataSub` folder. Without them the shop sells nothing and no item can be
+used; everything else works. To give them to the server, copy the three files into a
+`client-data` folder, check them with the server, and name each in its setting.
+
+With Docker, the repository's `client-data/` is the folder:
+
+```sh
+docker compose run --rm --no-deps game-server identify client-data
+```
+
+From source, make the folder beside the server you published, as
+`opentaan-game/client-data`, and run the command there:
+
+```sh
+dotnet OpenTaan.GameServer.dll identify client-data
+```
+
+It prints one line for each file, naming the table it holds, and does not start the
+server. Then give `Matches:ItemDropsFile: client-data/data06.0m`,
+`Shop:CatalogFile: client-data/data01.0m` and
+`Items:DefinitionsFile: client-data/data00.0m`, as any other setting. The server
+reads no file a setting does not name. In Docker, also set `TZ` to
+your time zone, so that the times players see, such as when an item expires, are
+yours: a container keeps UTC. The
+[client data README](https://github.com/ILPAL/opentaan-server/blob/main/client-data/README.md)
+has each step, the forms the server reads, and how to convert one to another.
+
 ## Let players in
 
 - **Firewall.** The host's firewall must let TCP 2180 in on the network players
